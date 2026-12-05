@@ -1,15 +1,17 @@
 {
-  "short_name": "Chess",
-  "name": "Profi Schach",
+  "short_name": "Schach Live",
+  "name": "Schach Live – Online Schach",
+  "description": "Kostenlos Schach online spielen gegen Freunde oder KI mit Live-Chat und Rangliste.",
+  "lang": "de",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "/icon.png",
       "sizes": "192x192",
       "type": "image/png"
     }
   ],
-  "start_url": "/index.html",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#121522",
+  "background_color": "#0e1017"
 }

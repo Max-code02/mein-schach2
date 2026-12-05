@@ -14,6 +14,9 @@
 
     // 1. Device Preference Controller
     function checkDevicePreferenceOnLoad() {
+        if (/bot|crawl|spider|slurp|google|bing|duckduck|yandex/i.test(navigator.userAgent || '')) {
+            return;
+        }
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('mode') === 'desktop') {
             sessionStorage.setItem('device_choice_dismissed', 'true');
@@ -243,6 +246,12 @@
                 const label = mode === 'bot' ? 'Gegen KI-Bot' : (mode === 'random' ? 'Online-Suche' : (mode === 'local' ? 'Lokales Spiel' : 'Privater Raum'));
                 window.showInAppNotification("Spielmodus gewählt", label + " gestartet.", "info");
             }
+        }
+        if (typeof window.trackChessEvent === 'function') {
+            window.trackChessEvent('select_game_mode', {
+                game_mode: mode,
+                auto_start: Boolean(autoStart)
+            });
         }
     };
 

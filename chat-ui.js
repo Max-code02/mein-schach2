@@ -12,15 +12,13 @@
 
     function initChatPageUI() {
         const popup = document.getElementById('agb-popup');
+        if (popup) popup.style.display = 'none';
         const agbBtn = document.getElementById('acceptAgbBtn');
         if (agbBtn) {
             agbBtn.addEventListener('click', acceptAGB);
         }
 
         try {
-            if (!localStorage.getItem('agbAkzeptiert') && popup) {
-                popup.style.display = 'flex';
-            }
             const savedName = localStorage.getItem('playerName');
             if (savedName) {
                 const pill = document.getElementById('headerPlayerPill');

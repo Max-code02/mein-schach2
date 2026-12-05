@@ -68,34 +68,71 @@ function startDemo() {
     }, 1800);
 }
 
-// 2. AGB & Start-Logik
+// 2. AGB & Cookie-Consent Start-Logik
 window.addEventListener('load', () => {
-    if (!localStorage.getItem('agbAkzeptiert')) {
-        const popup = document.getElementById('agb-popup');
-        if (popup) popup.style.display = 'flex';
-        setTimeout(startDemo, 1000);
-    }
-});
-
-window.acceptAGB = function() {
-    if (demoInterval) clearInterval(demoInterval);
-    localStorage.setItem('agbAkzeptiert', 'true');
     const popup = document.getElementById('agb-popup');
     if (popup) popup.style.display = 'none';
-    if (window.resetGame) window.resetGame();
-};
+});
+
+if (typeof window.acceptAGB !== 'function') {
+    window.acceptAGB = function() {
+        if (demoInterval) clearInterval(demoInterval);
+        if (window.SchachConsent && typeof window.SchachConsent.acceptAll === 'function') {
+            window.SchachConsent.acceptAll();
+        } else {
+            localStorage.setItem('agbAkzeptiert', 'true');
+        }
+        const popup = document.getElementById('agb-popup');
+        if (popup) popup.style.display = 'none';
+        if (window.resetGame) window.resetGame();
+    };
+}
 
 // 3. Auth Modal Logic
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
-import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-analytics.js";
+import { getAnalytics, isSupported, logEvent, setAnalyticsCollectionEnabled } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-analytics.js";
 
 let firebaseConfig = null;
 let fbApp = null;
 let fbAuth = null;
 let fbDb = null;
 let fbAnalytics = null;
+
+window.disableFirebaseAnalyticsIfPresent = function() {
+    try {
+        window['ga-disable-G-184X8Q73WV'] = true;
+        if (fbAnalytics) {
+            setAnalyticsCollectionEnabled(fbAnalytics, false);
+        }
+    } catch (e) {}
+};
+
+window.enableFirebaseAnalyticsIfConsented = async function() {
+    const consented = window.SchachConsent && typeof window.SchachConsent.hasAnalyticsConsent === 'function'
+        ? window.SchachConsent.hasAnalyticsConsent()
+        : false;
+    if (!consented || !fbApp) return;
+    try {
+        window['ga-disable-G-184X8Q73WV'] = false;
+        if (!fbAnalytics) {
+            if (!(await isSupported())) return;
+            fbAnalytics = getAnalytics(fbApp);
+            window.fbAnalytics = fbAnalytics;
+        }
+        setAnalyticsCollectionEnabled(fbAnalytics, true);
+        window.__schachLogAnalyticsEvent = function(eventName, params) {
+            if (!fbAnalytics) return;
+            try {
+                logEvent(fbAnalytics, eventName, params || {});
+            } catch (e) {}
+        };
+        if (typeof window.__flushAnalyticsQueue === 'function') {
+            window.__flushAnalyticsQueue();
+        }
+    } catch(e) {}
+};
 
 const defaultFirebaseConfig = {
     apiKey: "AIzaSyA3KVyicVW1wqLjhNmJf3g9hJUAaovhDv0",
@@ -130,12 +167,7 @@ async function initFirebase() {
             fbDb = getFirestore(fbApp);
         }
 
-        try {
-            if (await isSupported()) {
-                fbAnalytics = getAnalytics(fbApp);
-                window.fbAnalytics = fbAnalytics;
-            }
-        } catch(e) {}
+        await window.enableFirebaseAnalyticsIfConsented();
 
         window.fbApp = fbApp;
         window.fbAuth = fbAuth;

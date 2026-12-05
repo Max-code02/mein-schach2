@@ -1,28 +1,153 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="0JpVd6y2K5Tg-MRFKbDSECCUZ5eNc-WvGvUzDrlcIb4" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap &amp; Seitenübersicht | Schach Live</title>
+    <meta name="description" content="Vollständige Seitenübersicht (Sitemap) von Schach Live: Online-Schach, Handy-Ansicht, Globale Rangliste, Live-Chat, AGB, Datenschutz und Impressum.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="/sitemap.html">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background-color: #0e1017;
+            color: #e2e8f0;
+            line-height: 1.65;
+            padding: 32px 16px 64px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .legal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .brand-link { color: #ffffff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+        .top-nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.9rem; }
+        .top-nav a { color: #94a3b8; text-decoration: none; font-weight: 600; }
+        .top-nav a:hover { color: #4ade80; text-decoration: underline; }
+        .container {
+            background: #161925;
+            padding: 32px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        h1 { margin-top: 0; color: #ffffff; font-size: clamp(1.5rem, 3vw, 2rem); }
+        h2 { color: #60a5fa; font-size: 1.12rem; margin-top: 26px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; }
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .sitemap-card {
+            display: block;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: #e2e8f0;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .sitemap-card:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.08);
+        }
+        .sitemap-card strong { display: block; color: #ffffff; font-size: 0.98rem; margin-bottom: 4px; }
+        .sitemap-card span { font-size: 0.84rem; color: #94a3b8; display: block; }
+        .footer-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.05);
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .nav-pill-btn:hover { background: rgba(255,255,255,0.12); }
+    </style>
+</head>
+<body>
+    <header class="legal-header">
+        <a href="/" class="brand-link">Schach Live</a>
+        <nav class="top-nav" aria-label="Hauptnavigation">
+            <a href="/">Spielen</a>
+            <a href="/handy">Handy-Ansicht</a>
+            <a href="/stats">Rangliste</a>
+            <a href="/chat">Live-Chat</a>
+        </nav>
+    </header>
 
-  <url>
-    <loc>https://max-code01.github.io/mein-schach/</loc>
-    <lastmod>2026-02-01T18:30:00+01:00</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
+    <main class="container">
+        <h1>Sitemap &amp; Seitenübersicht</h1>
+        <p style="color:#cbd5e1;">Alle öffentlichen Bereiche, Spielmodi und rechtlichen Informationen von <strong>Schach Live</strong> auf einen Blick.</p>
 
-  <url>
-    <loc>https://max-code01.github.io/mein-schach/chat</loc>
-    <lastmod>2026-02-01T18:30:00+01:00</lastmod>
-    <changefreq>always</changefreq>
-    <priority>0.9</priority>
-  </url>
+        <h2>Spielen &amp; Community</h2>
+        <div class="sitemap-grid">
+            <a href="/" class="sitemap-card">
+                <strong>Online-Schach (Desktop)</strong>
+                <span>Kostenlos gegen Freunde, zufällige Gegner, Stockfish &amp; KI-Bots spielen.</span>
+            </a>
+            <a href="/handy" class="sitemap-card">
+                <strong>Handy-Ansicht (Mobile)</strong>
+                <span>Touch-optimiertes Vollbild-Schachbrett für Smartphone und Tablet.</span>
+            </a>
+            <a href="/stats" class="sitemap-card">
+                <strong>Globales Leaderboard &amp; Statistik</strong>
+                <span>Top-Spieler, ELO-Wertung und aktuelle Siege im Überblick.</span>
+            </a>
+            <a href="/chat" class="sitemap-card">
+                <strong>Live-Chat &amp; Lobbys</strong>
+                <span>Tausche dich mit anderen Spielern aus oder erstelle eigene Chat-Räume.</span>
+            </a>
+        </div>
 
-  <url>
-    <loc>https://max-code01.github.io/mein-schach/stats.html</loc>
-    <lastmod>2026-02-01T18:30:00+01:00</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.8</priority>
-  </url>
+        <h2>Rechtliches, Datenschutz &amp; Suchmaschinen</h2>
+        <div class="sitemap-grid">
+            <a href="/AGB.html" class="sitemap-card">
+                <strong>Allgemeine Nutzungsbedingungen (AGB)</strong>
+                <span>Spielregeln, Fair-Play, Anti-Cheat und rechtliche Hinweise.</span>
+            </a>
+            <a href="/datenschutz.html" class="sitemap-card">
+                <strong>Datenschutzerklärung (DSGVO)</strong>
+                <span>Transparenz zu Cookies, LocalStorage, Firebase und Betroffenenrechten.</span>
+            </a>
+            <a href="/impressum.html" class="sitemap-card">
+                <strong>Impressum (§ 5 DDG)</strong>
+                <span>Anbieterkennzeichnung, Kontakt und Haftungshinweise.</span>
+            </a>
+            <a href="/sitemap.xml" class="sitemap-card">
+                <strong>XML-Sitemap für Suchmaschinen</strong>
+                <span>Maschinenlesbare URL-Übersicht für Googlebot und Crawler.</span>
+            </a>
+        </div>
 
-</urlset>
+        <div class="footer-actions">
+            <a href="/" class="nav-pill-btn">← Zurück zum Spiel</a>
+            <button type="button" class="nav-pill-btn" data-open-cookie-settings>Cookie-Einstellungen</button>
+        </div>
+    </main>
+
+    <script src="/consent.js" defer></script>
+</body>
+</html>

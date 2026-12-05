@@ -6,86 +6,162 @@
     <meta name="strix-verification" content="strix-verify-d42958f109fb3690dfb44210a3c9038e">
     <meta name="barrion-site-verification" content="barrion-site-verification=a1ea1d9c8d69ac70d877cdaadbabe930">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Datenschutzerklärung (DSGVO) | Schach Live (Prochess)</title>
+    <title>Datenschutzerklärung (DSGVO &amp; TDDDG) | Schach Live</title>
+    <meta name="description" content="Datenschutzerklärung von Schach Live gemäß DSGVO, BDSG und TDDDG: Cookie-Einwilligung, Firebase, lokale Speicherung, Betroffenenrechte und Widerruf.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="/datenschutz.html">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Schach Live">
+    <meta property="og:title" content="Datenschutzerklärung (DSGVO &amp; TDDDG) | Schach Live">
+    <meta property="og:description" content="Transparente Informationen zu Datenverarbeitung, Cookies, LocalStorage, Firebase Analytics Opt-In und deinen Rechten nach der DSGVO.">
+    <meta property="og:url" content="/datenschutz.html">
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0a0a0a;
-            color: #eeeeee;
-            line-height: 1.65;
-            padding: 40px 20px;
-            max-width: 900px;
-            margin: auto;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background-color: #0e1017;
+            color: #e2e8f0;
+            line-height: 1.7;
+            padding: 32px 16px 64px;
+            max-width: 920px;
+            margin: 0 auto;
         }
+        .legal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .brand-link { color: #ffffff; text-decoration: none; font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+        .top-nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.9rem; }
+        .top-nav a { color: #94a3b8; text-decoration: none; font-weight: 600; white-space: nowrap; }
+        .top-nav a:hover, .top-nav a[aria-current="page"] { color: #60a5fa; text-decoration: underline; }
         .container {
-            background: rgba(255, 255, 255, 0.05);
+            background: #161925;
             padding: 32px;
-            border-radius: 15px;
-            border: 1px solid #3498db;
-            box-shadow: 0 0 24px rgba(52, 152, 219, 0.2);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         h1 {
-            color: #3498db;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
+            color: #60a5fa;
+            border-bottom: 1px solid rgba(96, 165, 250, 0.3);
+            padding-bottom: 12px;
             margin-top: 0;
+            font-size: clamp(1.5rem, 3vw, 2rem);
         }
         h2 {
-            color: #2ecc71;
+            color: #4ade80;
             margin-top: 28px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 5px;
-            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 6px;
+            font-size: 1.15rem;
         }
-        p, ul {
-            margin-bottom: 14px;
-            color: #ccc;
-        }
-        li {
-            margin-bottom: 6px;
-        }
-        a {
-            color: #3498db;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
+        p, ul { margin-bottom: 14px; color: #cbd5e1; }
+        li { margin-bottom: 6px; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code {
+            background: rgba(255,255,255,0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.88em;
+            color: #f8fafc;
         }
         .info-box {
-            background: rgba(52, 152, 219, 0.08);
-            border-left: 4px solid #3498db;
-            padding: 12px 16px;
-            border-radius: 6px;
-            margin: 14px 0;
-            color: #e0e0e0;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin: 16px 0;
+            color: #e2e8f0;
         }
-        .back-link {
-            display: inline-block;
-            color: #3498db;
-            text-decoration: none;
-            font-weight: bold;
-            border: 1px solid #3498db;
-            padding: 10px 20px;
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 18px;
+            font-size: 0.88rem;
+        }
+        .cookie-table th, .cookie-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            text-align: left;
+            vertical-align: top;
+        }
+        .cookie-table th {
+            color: #93c5fd;
+            font-weight: 700;
+            background: rgba(255,255,255,0.03);
+        }
+        .inline-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(59, 130, 246, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            color: #e0f2fe;
+            padding: 9px 15px;
             border-radius: 8px;
-            transition: 0.3s;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            margin: 6px 0 14px;
         }
-        .back-link:hover {
-            background: #3498db;
-            color: white;
+        .inline-action-btn:hover { background: rgba(59, 130, 246, 0.28); }
+        .footer-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            align-items: center;
         }
+        .nav-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.05);
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .nav-pill-btn:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
+        .nav-pill-btn.primary { border-color: #60a5fa; color: #93c5fd; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <header class="legal-header">
+        <a href="/" class="brand-link">Schach Live</a>
+        <nav class="top-nav" aria-label="Rechtliche Navigation">
+            <a href="/">Spielen</a>
+            <a href="/stats">Rangliste</a>
+            <a href="/chat">Live-Chat</a>
+            <a href="/AGB.html">AGB</a>
+            <a href="/datenschutz.html" aria-current="page">Datenschutz</a>
+            <a href="/impressum.html">Impressum</a>
+        </nav>
+    </header>
+
+    <main class="container">
         <h1>Datenschutzerklärung</h1>
         <p>Diese Datenschutzerklärung informiert dich gemäß der Datenschutz-Grundverordnung (<strong>DSGVO</strong>), dem Bundesdatenschutzgesetz (<strong>BDSG</strong>) sowie dem Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (<strong>TDDDG</strong>) über Art, Umfang, Zwecke und Rechtsgrundlagen der Verarbeitung personenbezogener Daten bei <strong>Schach Live (Prochess)</strong>.</p>
-        
+
         <h2>1. Verantwortlicher (Art. 4 Nr. 7 DSGVO)</h2>
         <p>
             Verantwortlich für die Datenverarbeitung auf dieser Plattform ist:<br>
             <strong>Max</strong> (Betreiber von Schach Live / Prochess)<br>
             Bundesrepublik Deutschland<br>
-            Kontakt: Über das integrierte In-Game Support-Ticket-System
+            Kontakt: Über das integrierte In-Game Support-Ticket-System sowie die Angaben im <a href="/impressum.html">Impressum</a>.
         </p>
 
         <h2>2. Welche Daten wir verarbeiten &amp; Rechtsgrundlagen</h2>
@@ -97,18 +173,46 @@
         </ul>
         <p>Wir verkaufen <strong>keine</strong> personenbezogenen Daten an Dritte und schalten keine personalisierte Werbung.</p>
 
-        <h2>3. Cookies, Session-Tokens &amp; Local Storage (§ 25 TDDDG)</h2>
+        <h2>3. Cookies, Local Storage &amp; Einwilligungsverwaltung (§ 25 TDDDG)</h2>
         <div class="info-box">
-            <strong>Transparenz nach § 25 Abs. 2 Nr. 2 TDDDG:</strong> Wir verwenden <strong>keine Tracking-, Analyse- oder Werbe-Cookies</strong>. Der Browser-Speicher (<code>localStorage</code> / <code>sessionStorage</code>) sowie ein technisch notwendiges <code>HttpOnly</code>-Session-Cookie (ausschließlich für das geschützte Admin-Login) werden nur gespeichert, soweit sie für den ausdrücklich gewünschten Dienst technisch erforderlich sind.
+            <strong>Opt-In-Prinzip:</strong> Technisch notwendige Speicherungen erfolgen auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG. Optionale Komfort-Speicherungen sowie Statistik- und Analysefunktionen (Firebase Analytics) werden <strong>erst nach deiner ausdrücklichen Einwilligung</strong> im Cookie-Banner aktiviert (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
         </div>
-        <p>Im Local Storage deines Browsers werden ausschließlich lokale Komfort- und Funktionsdaten gespeichert, darunter: <code>agbAkzeptiert</code> (Bestätigung der Nutzungsbedingungen), <code>playerName</code>, <code>device_preference</code> (PC/Handy-Ansicht), Design-/Theme-Auswahl, Sound-Einstellungen sowie lokal von dir gespeicherte Schachpartien. Du kannst diese Daten jederzeit über die Browser-Einstellungen („Websitedaten / Local Storage löschen“) vollständig entfernen.</p>
+
+        <button type="button" class="inline-action-btn" data-open-cookie-settings>Cookie-Einstellungen jetzt anpassen oder widerrufen</button>
+
+        <table class="cookie-table">
+            <thead>
+                <tr>
+                    <th>Kategorie</th>
+                    <th>Speicherort / Schlüssel</th>
+                    <th>Zweck &amp; Rechtsgrundlage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Technisch erforderlich</strong></td>
+                    <td><code>schach_cookie_consent_v1</code>, <code>agbAkzeptiert</code>, <code>playerName</code>, <code>admin_session</code> (HttpOnly)</td>
+                    <td>Speichert deine Cookie-Auswahl, Spielernamen im Matchmaking und geschützte Admin-Sitzungen (§ 25 Abs. 2 Nr. 2 TDDDG).</td>
+                </tr>
+                <tr>
+                    <td><strong>Komfort &amp; Personalisierung</strong> (Optional)</td>
+                    <td><code>device_preference</code>, Brett-/Figuren-Themes, Sound-Pack, gespeicherte Partien</td>
+                    <td>Merkt sich deine Design-, Ton- und Gerätewahl lokal im Browser (Art. 6 Abs. 1 lit. a DSGVO).</td>
+                </tr>
+                <tr>
+                    <td><strong>Statistik &amp; Analyse</strong> (Optional, Opt-In)</td>
+                    <td>Google Firebase Analytics (<code>G-184X8Q73WV</code>)</td>
+                    <td>Pseudonymisierte Auswertung von Seitenaufrufen und Spielmodi zur technischen Verbesserung – nur nach aktiver Zustimmung (Art. 6 Abs. 1 lit. a DSGVO).</td>
+                </tr>
+            </tbody>
+        </table>
 
         <h2>4. Eingesetzte Drittanbieter &amp; Datenübermittlung</h2>
-        <p>Für bestimmte Funktionen binden wir technisch erforderliche Dienste ein:</p>
+        <p>Für bestimmte Funktionen binden wir technisch erforderliche bzw. von dir aktivierte Dienste ein:</p>
         <ul>
-            <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Sofern du dich über Google/Firebase anmeldest oder Profildaten in der Cloud synchronisierst, werden Authentifizierungsdaten und Spielprofile über Dienste der Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) bzw. Google LLC (USA; EU-US Data Privacy Framework) verarbeitet.</li>
+            <li><strong>Google Firebase (Authentication, Cloud Firestore &amp; optional Analytics):</strong> Sofern du dich über Google/Firebase anmeldest oder Profildaten in der Cloud synchronisierst, werden Authentifizierungsdaten und Spielprofile über Dienste der Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) bzw. Google LLC (USA; EU-US Data Privacy Framework) verarbeitet. Firebase Analytics wird erst nach deiner Cookie-Einwilligung initialisiert.</li>
             <li><strong>Google Gemini KI (Optionale Zug-Analyse):</strong> Wenn du die KI-Partieanalyse nutzt, werden die aktuelle Schachstellung (FEN), der letzte Zug und ein anonymisierter Spielername zur Bewertung an die Gemini-API von Google übermittelt. Es werden keine Passwörter oder E-Mail-Adressen übertragen.</li>
-            <li><strong>Hosting &amp; Inhaltsauslieferung (Render / GitHub Pages / CDNJS / Wikimedia Commons):</strong> Beim Laden der Anwendung und der Schachfiguren-Grafiken (SVG) sowie kryptografischer Hilfsbibliotheken (CryptoJS) wird technisch bedingt deine IP-Adresse an die jeweiligen Server bzw. Content-Delivery-Networks übermittelt (Art. 6 Abs. 1 lit. f DSGVO).</li>
+            <li><strong>Hosting &amp; Inhaltsauslieferung (Cloud Run / Render / GitHub Pages / CDNJS / Wikimedia Commons):</strong> Beim Laden der Anwendung und der Schachfiguren-Grafiken (SVG) sowie kryptografischer Hilfsbibliotheken (CryptoJS) wird technisch bedingt deine IP-Adresse an die jeweiligen Server bzw. Content-Delivery-Networks übermittelt (Art. 6 Abs. 1 lit. f DSGVO).</li>
         </ul>
 
         <h2>5. Speicherdauer</h2>
@@ -122,20 +226,24 @@
             <li><strong>Löschung</strong> („Recht auf Vergessenwerden“, Art. 17 DSGVO),</li>
             <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO) sowie <strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO),</li>
             <li><strong>Widerspruch</strong> gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO),</li>
-            <li><strong>Widerruf</strong> erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).</li>
+            <li><strong>Widerruf</strong> erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO) – direkt über die Schaltfläche „Cookie-Einstellungen“.</li>
         </ul>
-        <p>Zur Ausübung deiner Rechte genügt eine formlose Anfrage über das integrierte <a href="index.html#support">Support-Ticket-System</a>. Zudem hast du das Recht, Beschwerde bei einer zuständigen Datenschutz-Aufsichtsbehörde einzureichen (Art. 77 DSGVO).</p>
+        <p>Zur Ausübung deiner Rechte genügt eine formlose Anfrage über das integrierte <a href="/#support">Support-Ticket-System</a>. Zudem hast du das Recht, Beschwerde bei einer zuständigen Datenschutz-Aufsichtsbehörde einzureichen (Art. 77 DSGVO).</p>
 
         <h2>7. Sicherheit der Verarbeitung (Art. 32 DSGVO)</h2>
         <p>Wir setzen moderne technische und organisatorische Sicherheitsmaßnahmen ein, darunter Passwort-Hashing mittels Scrypt-KDF, kryptografische Token-Prüfung, WebSocket-Payload- und Ratenbegrenzung, strenge Content-Security-Policy-Header (CSP), Schutz vor XSS und SQL-Injection sowie strikte Zugriffsregeln in Cloud Firestore.</p>
-        
-        <p style="font-size: 0.85rem; color: #888; margin-top: 20px;">Stand: November 2026</p>
-        
-        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 25px;">
-            <a href="index.html" class="back-link">← Zurück zum Spiel</a>
-            <a href="impressum.html" class="back-link" style="border-color: #f39c12; color: #f39c12;">⚖️ Impressum</a>
-            <a href="AGB.html" class="back-link" style="border-color: #28a745; color: #28a745;">📜 AGB</a>
+
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 20px;">Stand: Dezember 2026</p>
+
+        <div class="footer-actions">
+            <a href="/" class="nav-pill-btn primary">← Zurück zum Spiel</a>
+            <a href="/AGB.html" class="nav-pill-btn">AGB</a>
+            <a href="/impressum.html" class="nav-pill-btn">Impressum</a>
+            <a href="/sitemap.html" class="nav-pill-btn">Sitemap</a>
+            <button type="button" class="nav-pill-btn" data-open-cookie-settings>Cookie-Einstellungen</button>
         </div>
-    </div>
+    </main>
+
+    <script src="/consent.js" defer></script>
 </body>
 </html>

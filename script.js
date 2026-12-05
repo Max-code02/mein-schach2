@@ -1106,6 +1106,15 @@ function showCheckmateModal(winnerName, reason = "Schachmatt!") {
         }
 
         modal.style.display = 'flex';
+        if (typeof window.trackChessEvent === 'function') {
+            const gmEl = document.getElementById('gameMode');
+            window.trackChessEvent('game_end', {
+                reason: String(reason || 'checkmate'),
+                is_draw: Boolean(isDraw),
+                game_mode: gmEl ? gmEl.value : 'local',
+                move_count: Array.isArray(moveHistoryLog) ? moveHistoryLog.length : 0
+            });
+        }
         if (!isDraw && typeof showConfetti === 'function') {
             showConfetti();
         }
@@ -2344,6 +2353,13 @@ function resetGame(keepCurrentMode = true, opts = {}) {
         }
     }
     applyFlipLayout();
+
+    if (typeof window.trackChessEvent === 'function') {
+        window.trackChessEvent('game_start', {
+            game_mode: currentMode,
+            time_control: tc || 'unlimited'
+        });
+    }
 
     if (currentMode === 'bot' && turn === botColor && !gameEnded && !opts?.keepReplay) {
         setTimeout(() => triggerBotMove(), 240);
@@ -4034,6 +4050,11 @@ socket.onmessage = (e) => {
             }
             if (typeof window.showInAppNotification === 'function') {
                 window.showInAppNotification("Rätsel gelöst!", data.text, "success");
+            }
+            if (typeof window.trackChessEvent === 'function') {
+                window.trackChessEvent('puzzle_solved', {
+                    puzzle_id: String(data.puzzleId || 'daily')
+                });
             }
             
             // Re-fetch puzzle state to update solved indicator

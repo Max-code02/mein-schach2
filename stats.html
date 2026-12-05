@@ -7,7 +7,18 @@
 <meta name="barrion-site-verification" content="barrion-site-verification=a1ea1d9c8d69ac70d877cdaadbabe930">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="style.css"> 
-<title>Schach Live | Globales Leaderboard</title>
+<title>Globales Leaderboard &amp; Schach-Rangliste | Schach Live</title>
+<meta name="description" content="Aktuelles globales Leaderboard von Schach Live: Siehe die besten Schachspieler nach ELO-Rating und Siegen in Echtzeit.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="/stats">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Schach Live">
+<meta property="og:url" content="/stats">
+<meta property="og:title" content="Globales Leaderboard &amp; Schach-Rangliste | Schach Live">
+<meta property="og:description" content="Top-Spieler, ELO-Wertung und Siege im globalen Live-Leaderboard von Schach Live.">
+<meta property="og:image" content="/schach-vorschau.jpg">
 <style>
 .stats-wrapper {
 display: flex;
@@ -76,28 +87,33 @@ background: #007bff;
         </table>
     </div>
 
-    <div class="glass-panel stats-card" style="border-left: 4px solid #3498db;">
-        <span>🐍 <strong>Labor-Analyse-Status</strong></span>
+    <div class="glass-panel stats-card" style="border: 1px solid rgba(52, 152, 219, 0.35);">
+        <strong>Engine &amp; Auswertung</strong>
         <div style="margin-top: 10px; font-size: 0.9em;">
-            <div>Engine-Typ: <span style="color: #00ff00;">Rust Core (logic.rs)</span></div>
+            <div>Engine-Typ: <span style="color: #4ade80;">Schach-Analysemodul</span></div>
             <div>Berechnungstiefe: <span style="color: #f1c40f;">4 Züge</span></div>
-            <div id="go-status" style="margin-top: 5px; font-style: italic; color: #888;">System-Check stabil</div>
+            <div id="go-status" style="margin-top: 5px; font-style: italic; color: #94a3b8;">Bereit für Live-Daten</div>
         </div>
     </div>
 </div>
 
 <script type="module" src="stats-ui.js"></script>
+<script src="consent.js" defer></script>
 <div class="glass-panel" style="width: 100%; max-width: 650px; margin: 0 auto 20px auto; box-sizing: border-box;">
-    <span>💬 <strong>Community</strong></span>
-    <a href="chat.html" style="display: block; background: #3498db; color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;">
-        🌐 Zum Globalen Chatroom
+    <span><strong>Community &amp; Rechtliches</strong></span>
+    <a href="/chat" style="display: block; background: #3498db; color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;">
+        Zum Globalen Chatroom
     </a>
-    <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 0.85em;">
-        <a href="AGB.html" style="color: #aaa; text-decoration: none;">📜 AGB</a>
+    <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 0.85em; align-items: center;">
+        <a href="/AGB.html" style="color: #cbd5e1; text-decoration: none;">AGB</a>
         <span style="color: rgba(255,255,255,0.2);">|</span>
-        <a href="datenschutz.html" style="color: #aaa; text-decoration: none;">🔒 Datenschutz</a>
+        <a href="/datenschutz.html" style="color: #cbd5e1; text-decoration: none;">Datenschutz</a>
         <span style="color: rgba(255,255,255,0.2);">|</span>
-        <a href="impressum.html" style="color: #aaa; text-decoration: none;">⚖️ Impressum</a>
+        <a href="/impressum.html" style="color: #cbd5e1; text-decoration: none;">Impressum</a>
+        <span style="color: rgba(255,255,255,0.2);">|</span>
+        <a href="/sitemap.html" style="color: #cbd5e1; text-decoration: none;">Sitemap</a>
+        <span style="color: rgba(255,255,255,0.2);">|</span>
+        <button type="button" data-open-cookie-settings style="background: none; border: none; color: #93c5fd; cursor: pointer; font-size: inherit; padding: 0;">Cookie-Einstellungen</button>
     </div>
 </div>
 </body>

@@ -377,11 +377,11 @@ app.use((req, res, next) => {
         'Content-Security-Policy',
         [
             "default-src 'self'",
-            `script-src 'self' 'nonce-${nonce}' https://cdnjs.cloudflare.com https://www.gstatic.com https://apis.google.com https://accounts.google.com`,
+            `script-src 'self' 'nonce-${nonce}' https://cdnjs.cloudflare.com https://www.gstatic.com https://apis.google.com https://accounts.google.com https://www.googletagmanager.com`,
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "font-src 'self' data: https://fonts.gstatic.com",
-            "img-src 'self' data: blob: https://upload.wikimedia.org https://www.gstatic.com https://*.googleusercontent.com",
-            "connect-src 'self' ws: wss: https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://mein-schach2.onrender.com https://mein-schach.onrender.com",
+            "img-src 'self' data: blob: https://upload.wikimedia.org https://www.gstatic.com https://*.googleusercontent.com https://www.google-analytics.com",
+            "connect-src 'self' ws: wss: https://*.googleapis.com https://firebaseinstallations.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://analytics.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://mein-schach2.onrender.com https://mein-schach.onrender.com",
             "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
             "object-src 'none'",
             "base-uri 'self'",
@@ -1281,7 +1281,7 @@ app.get('/admin/api/data', async (req, res) => {
 const ALLOWED_STATIC_FILES = new Set([
     'index.html', 'handy.html', 'stats.html', 'chat.html', 'datenschutz.html', 'impressum.html', 
     'AGB.html', 'sitemap.html', 'sitemap.xml', 'robots.txt', 'manifest.json', 'sw.js',
-    'app-ui.js', 'chat-ui.js', 'stats-ui.js', 'script.js', 'script2.js', 'script_chat.js', 'style.css', 'features.js', 'firebase-applet-config.json',
+    'consent.js', 'analytics.js', 'app-ui.js', 'chat-ui.js', 'stats-ui.js', 'script.js', 'script2.js', 'script_chat.js', 'style.css', 'features.js', 'firebase-applet-config.json',
     'icon.png', 'icon.jpg', 'schach-vorschau.jpg',
     'stockfishWorker.js', 'engineWorker.js', 'openingTrainer.js', 
     'openingBook.js', 'pgnEngine.js', 'evalEngine.js', 'bettingEngine.js', 
@@ -1289,17 +1289,79 @@ const ALLOWED_STATIC_FILES = new Set([
     '_3mgdx0noar9iayfuidyjsuu688nnik7e'
 ]);
 
-function sendHtmlWithNonce(res, filePath) {
+function getRequestOrigin(req) {
+    if (req) {
+        const proto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
+        const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+        if (host && /^[a-zA-Z0-9.-]+(:\d+)?$/.test(host)) {
+            return `${proto === 'http' ? 'http' : 'https'}://${host}`;
+        }
+    }
+    return String(process.env.APP_URL || process.env.SHARED_APP_URL || 'https://max-code01.github.io/mein-schach').replace(/\/+$/, '');
+}
+
+function sendHtmlWithNonce(res, filePath, req) {
     try {
         let html = fs.readFileSync(filePath, 'utf8');
         const nonce = res.locals.cspNonce || '';
         html = html.replace(/<script(?![^>]*\bnonce=)(?![^>]*\btype=['"]application\/ld\+json['"])/gi, `<script nonce="${nonce}"`);
+        if (req) {
+            const origin = getRequestOrigin(req);
+            const cleanPath = (req.path || '/').replace(/\/index\.html$/i, '/') || '/';
+            const canonicalUrl = `${origin}${cleanPath.startsWith('/') ? cleanPath : '/' + cleanPath}`;
+            const previewUrl = `${origin}/schach-vorschau.jpg`;
+            html = html
+                .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}">`)
+                .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}">`)
+                .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${previewUrl}">`)
+                .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${previewUrl}">`)
+                .replace(/"url":\s*"https:\/\/max-code01\.github\.io\/mein-schach\/?"/gi, `"url": "${origin}/"`);
+        }
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         return res.send(html);
     } catch (e) {
         return res.sendFile(filePath);
     }
 }
+
+app.get('/robots.txt', (req, res) => {
+    const origin = getRequestOrigin(req);
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.send([
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        'Disallow: /banned',
+        '',
+        `Sitemap: ${origin}/sitemap.xml`
+    ].join('\n'));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+    const origin = getRequestOrigin(req);
+    const today = new Date().toISOString().slice(0, 10);
+    const entries = [
+        { loc: '/', changefreq: 'daily', priority: '1.0' },
+        { loc: '/handy', changefreq: 'weekly', priority: '0.9' },
+        { loc: '/stats', changefreq: 'hourly', priority: '0.85' },
+        { loc: '/chat', changefreq: 'daily', priority: '0.85' },
+        { loc: '/sitemap.html', changefreq: 'weekly', priority: '0.5' },
+        { loc: '/AGB.html', changefreq: 'monthly', priority: '0.4' },
+        { loc: '/datenschutz.html', changefreq: 'monthly', priority: '0.4' },
+        { loc: '/impressum.html', changefreq: 'monthly', priority: '0.4' }
+    ];
+    const xml = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ...entries.map(e => `  <url>\n    <loc>${origin}${e.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`),
+        '</urlset>'
+    ].join('\n');
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.send(xml);
+});
 
 app.get('/_3mgdx0noar9iayfuidyjsuu688nnik7e', (req, res) => {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -1324,19 +1386,19 @@ app.use((req, res, next) => {
     if (ALLOWED_STATIC_FILES.has(reqPath)) {
         const fullPath = path.join(__dirname, reqPath);
         if (reqPath.endsWith('.html')) {
-            return sendHtmlWithNonce(res, fullPath);
+            return sendHtmlWithNonce(res, fullPath, req);
         }
         return res.sendFile(fullPath);
     }
     next();
 });
 
-app.get('/', (req, res) => {
+app.get(['/', '/index.html'], (req, res) => {
     const targetFile = fs.existsSync(path.join(__dirname, 'index.html')) 
         ? path.join(__dirname, 'index.html') 
         : (fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public', 'index.html') : null);
     if (targetFile) {
-        return sendHtmlWithNonce(res, targetFile);
+        return sendHtmlWithNonce(res, targetFile, req);
     }
     res.send("Schach-Ultra-Server: MAXIMALE VOLLVERSION - ALLER CODE ENTHALTEN");
 });
@@ -1346,7 +1408,7 @@ app.get(['/handy', '/handy.html', '/mobile'], (req, res) => {
         ? path.join(__dirname, 'handy.html') 
         : (fs.existsSync(path.join(__dirname, 'index.html')) ? path.join(__dirname, 'index.html') : null);
     if (targetFile) {
-        return sendHtmlWithNonce(res, targetFile);
+        return sendHtmlWithNonce(res, targetFile, req);
     }
     res.send("Handy-Version nicht verfügbar.");
 });
@@ -1356,9 +1418,49 @@ app.get(['/stats', '/stats.html', '/rangliste', '/leaderboard'], (req, res) => {
         ? path.join(__dirname, 'stats.html') 
         : (fs.existsSync(path.join(__dirname, 'index.html')) ? path.join(__dirname, 'index.html') : null);
     if (targetFile) {
-        return sendHtmlWithNonce(res, targetFile);
+        return sendHtmlWithNonce(res, targetFile, req);
     }
     res.send("Statistik-Version nicht verfügbar.");
+});
+
+app.get(['/chat', '/chat.html'], (req, res) => {
+    const targetFile = path.join(__dirname, 'chat.html');
+    if (fs.existsSync(targetFile)) {
+        return sendHtmlWithNonce(res, targetFile, req);
+    }
+    res.status(404).send("Chat-Seite nicht gefunden.");
+});
+
+app.get(['/agb', '/AGB.html', '/nutzungsbedingungen'], (req, res) => {
+    const targetFile = path.join(__dirname, 'AGB.html');
+    if (fs.existsSync(targetFile)) {
+        return sendHtmlWithNonce(res, targetFile, req);
+    }
+    res.status(404).send("AGB nicht gefunden.");
+});
+
+app.get(['/datenschutz', '/datenschutz.html', '/privacy'], (req, res) => {
+    const targetFile = path.join(__dirname, 'datenschutz.html');
+    if (fs.existsSync(targetFile)) {
+        return sendHtmlWithNonce(res, targetFile, req);
+    }
+    res.status(404).send("Datenschutzerklärung nicht gefunden.");
+});
+
+app.get(['/impressum', '/impressum.html'], (req, res) => {
+    const targetFile = path.join(__dirname, 'impressum.html');
+    if (fs.existsSync(targetFile)) {
+        return sendHtmlWithNonce(res, targetFile, req);
+    }
+    res.status(404).send("Impressum nicht gefunden.");
+});
+
+app.get(['/sitemap', '/sitemap.html'], (req, res) => {
+    const targetFile = path.join(__dirname, 'sitemap.html');
+    if (fs.existsSync(targetFile)) {
+        return sendHtmlWithNonce(res, targetFile, req);
+    }
+    res.status(404).send("Sitemap nicht gefunden.");
 });
 
 // REST Endpoints for Auth and Analysis

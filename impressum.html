@@ -6,88 +6,117 @@
     <meta name="strix-verification" content="strix-verify-d42958f109fb3690dfb44210a3c9038e">
     <meta name="barrion-site-verification" content="barrion-site-verification=a1ea1d9c8d69ac70d877cdaadbabe930">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impressum | Schach Live (Prochess)</title>
+    <title>Impressum (§ 5 DDG &amp; § 18 MStV) | Schach Live</title>
+    <meta name="description" content="Impressum und Anbieterkennzeichnung von Schach Live gemäß § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Medienstaatsvertrag (MStV).">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="/impressum.html">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Schach Live">
+    <meta property="og:title" content="Impressum | Schach Live">
+    <meta property="og:description" content="Anbieterkennzeichnung, Kontaktmöglichkeiten und rechtliche Hinweise für das Online-Schachprojekt Schach Live.">
+    <meta property="og:url" content="/impressum.html">
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0a0a0a;
-            color: #eeeeee;
-            line-height: 1.65;
-            padding: 40px 20px;
-            max-width: 900px;
-            margin: auto;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background-color: #0e1017;
+            color: #e2e8f0;
+            line-height: 1.7;
+            padding: 32px 16px 64px;
+            max-width: 920px;
+            margin: 0 auto;
         }
+        .legal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .brand-link { color: #ffffff; text-decoration: none; font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+        .top-nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.9rem; }
+        .top-nav a { color: #94a3b8; text-decoration: none; font-weight: 600; white-space: nowrap; }
+        .top-nav a:hover, .top-nav a[aria-current="page"] { color: #fbbf24; text-decoration: underline; }
         .container {
-            background: rgba(255, 255, 255, 0.05);
+            background: #161925;
             padding: 32px;
-            border-radius: 15px;
-            border: 1px solid #f39c12;
-            box-shadow: 0 0 24px rgba(243, 156, 18, 0.2);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         h1 {
-            color: #f39c12;
-            border-bottom: 2px solid #f39c12;
-            padding-bottom: 10px;
+            color: #fbbf24;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+            padding-bottom: 12px;
             margin-top: 0;
+            font-size: clamp(1.5rem, 3vw, 2rem);
         }
         h2 {
-            color: #3498db;
+            color: #60a5fa;
             margin-top: 28px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 5px;
-            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 6px;
+            font-size: 1.15rem;
         }
-        p, address, ul {
-            margin-bottom: 14px;
-            color: #ccc;
-            font-style: normal;
-        }
-        a {
-            color: #3498db;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
+        p, address, ul { margin-bottom: 14px; color: #cbd5e1; font-style: normal; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
         .notice-box {
-            background: rgba(243, 156, 18, 0.08);
-            border-left: 4px solid #f39c12;
-            padding: 12px 16px;
-            border-radius: 6px;
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 14px 16px;
+            border-radius: 10px;
             margin: 16px 0;
-            color: #e0e0e0;
+            color: #e2e8f0;
             font-size: 0.95rem;
         }
-        .back-link {
-            display: inline-block;
-            color: #f39c12;
-            text-decoration: none;
-            font-weight: bold;
-            border: 1px solid #f39c12;
-            padding: 10px 20px;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
-        .back-link:hover {
-            background: #f39c12;
-            color: black;
-            text-decoration: none;
-        }
-        .nav-footer {
+        .footer-actions {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             flex-wrap: wrap;
             margin-top: 28px;
             padding-top: 20px;
             border-top: 1px solid rgba(255,255,255,0.1);
+            align-items: center;
         }
+        .nav-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.05);
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .nav-pill-btn:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
+        .nav-pill-btn.primary { border-color: #fbbf24; color: #fde68a; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <header class="legal-header">
+        <a href="/" class="brand-link">Schach Live</a>
+        <nav class="top-nav" aria-label="Rechtliche Navigation">
+            <a href="/">Spielen</a>
+            <a href="/stats">Rangliste</a>
+            <a href="/chat">Live-Chat</a>
+            <a href="/AGB.html">AGB</a>
+            <a href="/datenschutz.html">Datenschutz</a>
+            <a href="/impressum.html" aria-current="page">Impressum</a>
+        </nav>
+    </header>
+
+    <main class="container">
         <h1>Impressum</h1>
         <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) sowie § 18 Medienstaatsvertrag (MStV):</p>
-        
+
         <h2>Diensteanbieter &amp; Projektbetreiber</h2>
         <address>
             <strong>Schach Live (Prochess)</strong><br>
@@ -102,7 +131,7 @@
 
         <h2>Kontaktmöglichkeiten</h2>
         <p>
-            Rechtliche Anfragen, Datenschutz &amp; Support: Über das integrierte <a href="index.html#support">In-Game Support-Ticket-System</a>.<br>
+            Rechtliche Anfragen, Datenschutz &amp; Support: Über das integrierte <a href="/#support">In-Game Support-Ticket-System</a>.<br>
             Schnelle elektronische Kontaktaufnahme: Direkt im Spiel über das Support-Formular.
         </p>
 
@@ -117,7 +146,7 @@
             Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sowie der Verordnung (EU) 2022/2065 (Digital Services Act – DSA) sind wir jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen (insbesondere Chat-Nachrichten und Benutzernamen von Nutzern) vorab allgemein zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
         </p>
         <p>
-            Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen (z. B. durch Meldung über das <a href="index.html#support">Support-Ticket-System</a>) werden wir diese Inhalte unverzüglich entfernen und den betreffenden Zugang gemäß unseren <a href="AGB.html">Nutzungsbedingungen</a> sperren.
+            Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen (z. B. durch Meldung über das <a href="/#support">Support-Ticket-System</a>) werden wir diese Inhalte unverzüglich entfernen und den betreffenden Zugang gemäß unseren <a href="/AGB.html">Nutzungsbedingungen</a> sperren.
         </p>
 
         <h2>Haftung für externe Verlinkungen</h2>
@@ -135,13 +164,17 @@
             Da die Plattform vollständig unentgeltlich und rein privat ohne Verbrauchergeschäfte betrieben wird, sind wir weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG). Hinweis: Die frühere EU-Plattform zur Online-Streitbeilegung (OS) wurde gemäß Verordnung (EU) 2024/3228 eingestellt.
         </p>
 
-        <p style="font-size: 0.85rem; color: #888; margin-top: 20px;">Stand: November 2026</p>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 20px;">Stand: Dezember 2026</p>
 
-        <div class="nav-footer">
-            <a href="index.html" class="back-link">← Zurück zum Spiel</a>
-            <a href="AGB.html" class="back-link" style="border-color: #28a745; color: #28a745;">📜 AGB</a>
-            <a href="datenschutz.html" class="back-link" style="border-color: #3498db; color: #3498db;">🔒 Datenschutz</a>
+        <div class="footer-actions">
+            <a href="/" class="nav-pill-btn primary">← Zurück zum Spiel</a>
+            <a href="/AGB.html" class="nav-pill-btn">AGB</a>
+            <a href="/datenschutz.html" class="nav-pill-btn">Datenschutz</a>
+            <a href="/sitemap.html" class="nav-pill-btn">Sitemap</a>
+            <button type="button" class="nav-pill-btn" data-open-cookie-settings>Cookie-Einstellungen</button>
         </div>
-    </div>
+    </main>
+
+    <script src="/consent.js" defer></script>
 </body>
 </html>

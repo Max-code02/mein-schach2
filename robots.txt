@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /banned
 
-# Der direkte Weg für Google zur Sitemap
 Sitemap: https://max-code01.github.io/mein-schach/sitemap.xml

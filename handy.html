@@ -5,22 +5,30 @@
     <meta name="google-site-verification" content="0JpVd6y2K5Tg-MRFKbDSECCUZ5eNc-WvGvUzDrlcIb4" />
     <meta name="strix-verification" content="strix-verify-d42958f109fb3690dfb44210a3c9038e">
     <meta name="barrion-site-verification" content="barrion-site-verification=a1ea1d9c8d69ac70d877cdaadbabe930">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Schach Live - Mobile | Smartphone Schach</title>
-    <meta name="description" content="Kostenlos Schach online spielen auf dem Handy! Fordere Freunde per WhatsApp-Link heraus oder spiele live gegen KI mit Vollbild-Brett & Chat.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Schach Live Mobil – Smartphone Online Schach</title>
+    <meta name="description" content="Kostenlos Schach online spielen auf dem Handy! Touch-optimiertes Vollbild-Brett, Freunde per Link einladen, KI-Bots und Live-Chat.">
     <meta name="keywords" content="Schach Handy, Smartphone Schach, Schach online, Touch Schach, Schach gegen Freunde">
-    <meta property="og:title" content="⚔️ Schach Live | Smartphone Schachspiel">
-    <meta property="og:description" content="Kostenlos Schach spielen ohne Download! Fordere Freunde per WhatsApp-Link heraus oder spiele gegen intelligente Gegner.">
-    <meta property="og:image" content="https://max-code01.github.io/mein-schach/schach-vorschau.jpg">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="/handy">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Schach Live">
+    <meta property="og:url" content="/handy">
+    <meta property="og:title" content="Schach Live Mobil – Smartphone Online Schach">
+    <meta property="og:description" content="Kostenlos Schach spielen ohne Download! Touch-optimiertes Schachbrett, Freunde einladen und gegen KI antreten.">
+    <meta property="og:image" content="/schach-vorschau.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="⚔️ Schach Live | Smartphone Schachspiel">
-    <meta name="twitter:description" content="Kostenlos Schach online auf dem Smartphone spielen. Fordere Freunde mit 1 Klick heraus!">
+    <meta name="twitter:title" content="Schach Live Mobil – Smartphone Online Schach">
+    <meta name="twitter:description" content="Kostenlos Schach online auf dem Smartphone spielen. Fordere Freunde mit einem Klick heraus!">
+    <meta name="twitter:image" content="/schach-vorschau.jpg">
     <meta name="theme-color" content="#121522">
     
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
 
     <style>
         /* Mobile-First Master Overrides */
@@ -835,10 +843,12 @@
                 </div>
             </div>
 
-            <div style="text-align: center; font-size: 0.75rem; color: #888; display: flex; justify-content: center; gap: 10px; padding: 10px 0;">
-                <a href="AGB.html" target="_blank" rel="noopener noreferrer" style="color: #aaa; text-decoration: none;">AGB</a> |
-                <a href="datenschutz.html" target="_blank" rel="noopener noreferrer" style="color: #aaa; text-decoration: none;">Datenschutz</a> |
-                <a href="impressum.html" target="_blank" rel="noopener noreferrer" style="color: #aaa; text-decoration: none;">Impressum</a>
+            <div style="text-align: center; font-size: 0.78rem; color: #94a3b8; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; align-items: center; padding: 12px 0;">
+                <a href="/AGB.html" target="_blank" rel="noopener noreferrer" style="color: #cbd5e1; text-decoration: none;">AGB</a> |
+                <a href="/datenschutz.html" target="_blank" rel="noopener noreferrer" style="color: #cbd5e1; text-decoration: none;">Datenschutz</a> |
+                <a href="/impressum.html" target="_blank" rel="noopener noreferrer" style="color: #cbd5e1; text-decoration: none;">Impressum</a> |
+                <a href="/sitemap.html" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> |
+                <button type="button" data-open-cookie-settings style="background: none; border: none; color: #93c5fd; cursor: pointer; font-size: inherit; padding: 0;">Cookie-Einstellungen</button>
             </div>
         </div>
 
@@ -1044,6 +1054,8 @@
     <div id="in-app-toast-container" style="position: fixed; top: 55px; left: 50%; transform: translateX(-50%); z-index: 2000000; display: flex; flex-direction: column; gap: 8px; width: 92%; max-width: 380px; pointer-events: none;"></div>
 
     <!-- Core Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="consent.js"></script>
     <script src="app-ui.js"></script>
     <script src="soundEngine.js"></script>
     <script src="openingBook.js"></script>
