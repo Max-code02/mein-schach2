@@ -1292,6 +1292,7 @@ try {
         evalWorker.onmessage = (e) => {
             const res = e.data;
             if (!res || res.type !== 'eval_result') return;
+            if (window.isTacticalPuzzleMode) return;
 
             if (pendingHintEvalId !== null && res.evalId === pendingHintEvalId) {
                 pendingHintEvalId = null;
@@ -1342,6 +1343,7 @@ function getCurrentCastlingRights() {
 }
 
 function requestLiveEval(plyIdx) {
+    if (window.isTacticalPuzzleMode) return;
     if (!evalWorker || !board) return;
     evalRequestCounter++;
     pendingEvalByPly[evalRequestCounter] = plyIdx;
@@ -1356,6 +1358,10 @@ function requestLiveEval(plyIdx) {
 }
 
 window.requestHintMove = function() {
+    if (window.isTacticalPuzzleMode) {
+        window.showInAppNotification?.('Zug-Tipp', 'Bei Tagesrätseln ist der Zug-Tipp deaktiviert.', 'warning');
+        return;
+    }
     if (gameEnded) {
         window.showInAppNotification?.('Zug-Tipp', 'Die Partie ist bereits beendet.', 'info');
         return;
@@ -2418,6 +2424,7 @@ let analyseRequestInFlight = false;
 let pendingAnalyseCall = null;
 
 async function sendeAnAnalyse(fr, fc, tr, tc, figur, istSchlag) {
+    if (window.isTacticalPuzzleMode) return;
     if (analyseRequestInFlight) {
         pendingAnalyseCall = [fr, fc, tr, tc, figur, istSchlag];
         return;
@@ -2698,6 +2705,10 @@ window.copyCurrentFEN = function() {
 };
 
 window.copyCurrentPGN = function() {
+    if (window.isTacticalPuzzleMode) {
+        window.showInAppNotification?.("PGN gesperrt", "PGN-Export ist während eines aktiven Tagesrätsels deaktiviert.", "warning");
+        return;
+    }
     const pgn = buildFullPGN();
     if (navigator.clipboard && pgn) {
         navigator.clipboard.writeText(pgn).then(() => {
@@ -2737,6 +2748,10 @@ function buildFullPGN() {
 }
 
 window.openFenPgnModal = function() {
+    if (window.isTacticalPuzzleMode) {
+        window.showInAppNotification?.("Analyse gesperrt", "FEN/PGN-Export ist während eines aktiven Tagesrätsels deaktiviert.", "warning");
+        return;
+    }
     let modal = document.getElementById('fen-pgn-modal');
     if (!modal) {
         modal = document.createElement('div');
@@ -6038,6 +6053,10 @@ function triggerGoldDustCelebration() {
 window.triggerGoldDustCelebration = triggerGoldDustCelebration;
 
 window.shareGameForAnalysis = function() {
+    if (window.isTacticalPuzzleMode) {
+        window.showInAppNotification?.("Analyse gesperrt", "Externe PGN-Analyse ist bei Tagesrätseln deaktiviert.", "warning");
+        return;
+    }
     if (!moveHistoryLog || moveHistoryLog.length === 0) {
         if (window.showInAppNotification) {
             window.showInAppNotification("Analyse", "Keine Züge zum Analysieren vorhanden!", "warning");
@@ -6064,6 +6083,10 @@ window.shareGameForAnalysis = function() {
 }
 
 function downloadReplay() {
+    if (window.isTacticalPuzzleMode) {
+        window.showInAppNotification?.("PGN gesperrt", "PGN-Download ist während eines aktiven Tagesrätsels deaktiviert.", "warning");
+        return;
+    }
     if (!moveHistoryLog || moveHistoryLog.length === 0) {
         if (window.showInAppNotification) {
             window.showInAppNotification("Replay", "Keine Züge zum Herunterladen vorhanden!", "warning");

@@ -195,10 +195,10 @@ async function verifyFirebaseTokenSecurely(idToken) {
 }
 
 const httpRateBuckets = new Map();
-function createHttpRateLimiter({ maxRequests, windowMs, message }) {
+function createHttpRateLimiter({ maxRequests, windowMs, message, keyPrefix }) {
     return (req, res, next) => {
         const ip = getClientIP(req);
-        const key = `${req.baseUrl || ''}:${req.path}:${ip}`;
+        const key = `${keyPrefix || ((req.baseUrl || '') + ':' + req.path)}:${ip}`;
         const now = Date.now();
         let timestamps = httpRateBuckets.get(key) || [];
         timestamps = timestamps.filter(t => now - t < windowMs);
@@ -2230,6 +2230,25 @@ app.post('/analyse', createHttpRateLimiter({ maxRequests: 30, windowMs: 60 * 100
     const fen = /^[rnbqkpRNBQKP1-8\/\s\-wba-h0-9]+$/.test(rawFen) ? rawFen : "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
     const rawZug = String(data.zug || "").trim().slice(0, 15);
     const zug = /^[a-zA-Z0-9+#=\-\s]{0,15}$/.test(rawZug) ? rawZug : "";
+    const rawPgn = typeof data.pgn === 'string' ? data.pgn.trim().slice(0, 4000) : "";
+
+    let pgnEndFen = "";
+    if (rawPgn) {
+        try {
+            const pgnChess = new Chess();
+            pgnChess.loadPgn(rawPgn);
+            pgnEndFen = pgnChess.fen();
+        } catch (e) {}
+    }
+
+    if (data.isPuzzle === true || isProtectedPuzzlePosition(fen) || (pgnEndFen && isProtectedPuzzlePosition(pgnEndFen))) {
+        return res.status(403).json({
+            success: false,
+            blocked: true,
+            error: 'Positions- und PGN-Analyse ist für aktive Tagesrätsel deaktiviert.'
+        });
+    }
+
     const wins = userDB[spieler] ? userDB[spieler].wins || 0 : 0;
     const baseElo = userDB[spieler] ? (userDB[spieler].elo || (1200 + wins * 25)) : (1200 + wins * 25);
 
@@ -4030,10 +4049,70 @@ const SERVER_PUZZLES = [
         id: 'puzzle_3',
         title: 'Grundreihenmatt (Back Rank Mate)',
         fen: '6k1/5ppp/8/8/8/8/4QPPP/6K1 w - - 0 1',
-        solution: ['Qe8#', 'e2e8'],
+        solution: [['Qe8#', 'e2e8']],
         difficulty: 'Einfach'
     }
 ];
+
+const TACTICAL_PUZZLES = [
+    {
+        id: 1,
+        title: "Grundreihenmatt (Back-Rank Mate)",
+        description: "Nutze die Schwäche der gegnerischen Grundreihe aus!",
+        fen: "6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1",
+        color: "white",
+        solution: { fr: 7, fc: 3, tr: 0, tc: 3 } // d1d8
+    },
+    {
+        id: 2,
+        title: "Ersticktes Matt (Smothered Mate)",
+        description: "Der gegnerische König ist von eigenen Figuren blockiert. Finde das Matt!",
+        fen: "6rk/6pp/5N2/8/8/8/8/6K1 w - - 0 1",
+        color: "white",
+        solution: { fr: 2, fc: 5, tr: 1, tc: 7 } // f6h7
+    },
+    {
+        id: 3,
+        title: "Schäfermatt Finale (Scholar's Mate)",
+        description: "Nutze die ungeschützte Schwachstelle f7!",
+        fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+        color: "white",
+        solution: { fr: 5, fc: 5, tr: 1, tc: 5 } // f3f7
+    }
+];
+
+function normalizePuzzleFenKey(fenStr) {
+    const parts = String(fenStr || '').trim().split(/\s+/);
+    if (parts.length < 2) return '';
+    return `${parts[0]} ${parts[1]}`;
+}
+
+const PROTECTED_PUZZLE_FEN_KEYS = new Set();
+for (const p of [...SERVER_PUZZLES, ...TACTICAL_PUZZLES]) {
+    const key = normalizePuzzleFenKey(p.fen);
+    if (key) PROTECTED_PUZZLE_FEN_KEYS.add(key);
+}
+try {
+    const puzzleEngineModule = require('./puzzleEngine');
+    if (puzzleEngineModule && Array.isArray(puzzleEngineModule.PUZZLE_DATABASE)) {
+        for (const p of puzzleEngineModule.PUZZLE_DATABASE) {
+            const key = normalizePuzzleFenKey(p.fen);
+            if (key) PROTECTED_PUZZLE_FEN_KEYS.add(key);
+        }
+    }
+} catch (e) {}
+
+function isProtectedPuzzlePosition(fenStr) {
+    const key = normalizePuzzleFenKey(fenStr);
+    return !!(key && PROTECTED_PUZZLE_FEN_KEYS.has(key));
+}
+
+const puzzleVerifyLimiter = createHttpRateLimiter({
+    keyPrefix: 'puzzle_verify',
+    maxRequests: 12,
+    windowMs: 5 * 60 * 1000,
+    message: 'Zu viele Rätsel-Versuche. Bitte warte einige Minuten.'
+});
 
 // GET /api/puzzles (Daily Chess Tactics - SOLUTIONS NEVER RETURNED TO CLIENT - Fix F6)
 app.get(['/api/puzzles', '/api/daily-puzzle', '/api/tactics'], (req, res) => {
@@ -4050,39 +4129,77 @@ app.get(['/api/puzzles', '/api/daily-puzzle', '/api/tactics'], (req, res) => {
 });
 
 // POST /api/puzzles/verify (Server-side move verification - Fix F6)
-app.post(['/api/puzzles/verify', '/api/verify-puzzle'], express.json(), (req, res) => {
+app.post(['/api/puzzles/verify', '/api/verify-puzzle'], puzzleVerifyLimiter, (req, res) => {
     const { puzzleId, move, moves } = req.body || {};
     const puzzle = SERVER_PUZZLES.find(p => p.id === puzzleId);
     if (!puzzle) {
         return res.status(404).json({ success: false, error: 'Rätsel nicht gefunden' });
     }
 
-    const submittedMoves = Array.isArray(moves) ? moves : (move ? [move] : []);
-    if (!submittedMoves.length) {
-        return res.status(400).json({ success: false, error: 'Kein Zug übermittelt' });
+    const rawMoves = Array.isArray(moves) ? moves : (typeof move === 'string' && move ? [move] : []);
+    const submittedMoves = rawMoves.map(m => (typeof m === 'string' ? m.trim() : '')).filter(Boolean);
+    if (!submittedMoves.length || submittedMoves.length !== rawMoves.length || submittedMoves.length > puzzle.solution.length) {
+        return res.status(400).json({ success: false, error: 'Ungültige Zugfolge übermittelt' });
     }
 
     const norm = (str) => String(str || '').trim().toLowerCase().replace(/[+#x=]/g, '');
+    const matchesExpected = (userMove, playedMoveObj, expectedEntry) => {
+        const candidates = Array.isArray(expectedEntry) ? expectedEntry : [expectedEntry];
+        const playedUci = playedMoveObj ? `${playedMoveObj.from}${playedMoveObj.to}${playedMoveObj.promotion || ''}` : '';
+        const playedSan = playedMoveObj ? playedMoveObj.san : '';
+        return candidates.some(cand => {
+            const cTrim = String(cand).trim();
+            return norm(userMove) === norm(cTrim) ||
+                String(userMove).trim() === cTrim ||
+                (playedSan && (norm(playedSan) === norm(cTrim) || playedSan === cTrim)) ||
+                (playedUci && norm(playedUci) === norm(cTrim));
+        });
+    };
+
     const userIndex = submittedMoves.length - 1;
-    if (userIndex >= puzzle.solution.length) {
-        return res.json({ success: true, correct: true, completed: true, message: 'Rätsel bereits gelöst!' });
+    // Clients only submit on player turns (even plies: 0, 2, 4, ...), never probing opponent replies directly
+    if (userIndex % 2 !== 0) {
+        return res.status(400).json({ success: false, error: 'Ungültige Zugfolge' });
     }
 
-    const expected = puzzle.solution[userIndex];
-    const userMove = submittedMoves[userIndex];
-    const isCorrect = norm(userMove) === norm(expected) || String(userMove).trim() === String(expected).trim();
+    let chessValidator = null;
+    try {
+        chessValidator = new Chess(puzzle.fen);
+    } catch (e) {
+        return res.status(500).json({ success: false, error: 'Rätsel-Stellung ungültig' });
+    }
 
-    if (!isCorrect) {
-        return res.json({
-            success: true,
-            correct: false,
-            completed: false,
-            message: '❌ Das war nicht der beste Zug. Versuche es erneut!'
-        });
+    // Verify chess legality + entire move prefix from ply 0 up to userIndex
+    for (let i = 0; i <= userIndex; i++) {
+        let playedMove = null;
+        const mStr = submittedMoves[i];
+        try {
+            if (/^[a-h][1-8][a-h][1-8][qrbn]?$/i.test(mStr)) {
+                playedMove = chessValidator.move({
+                    from: mStr.slice(0, 2).toLowerCase(),
+                    to: mStr.slice(2, 4).toLowerCase(),
+                    promotion: mStr[4] ? mStr[4].toLowerCase() : undefined
+                });
+            } else {
+                playedMove = chessValidator.move(mStr);
+            }
+        } catch (err) {
+            playedMove = null;
+        }
+
+        if (!playedMove || !matchesExpected(mStr, playedMove, puzzle.solution[i])) {
+            return res.json({
+                success: true,
+                correct: false,
+                completed: false,
+                message: '❌ Das war nicht der beste Zug. Versuche es erneut!'
+            });
+        }
     }
 
     const isDone = userIndex >= puzzle.solution.length - 1;
-    const opponentReply = (!isDone && puzzle.solution[userIndex + 1]) ? puzzle.solution[userIndex + 1] : null;
+    const rawReply = (!isDone && puzzle.solution[userIndex + 1]) ? puzzle.solution[userIndex + 1] : null;
+    const opponentReply = Array.isArray(rawReply) ? rawReply[0] : rawReply;
 
     res.json({
         success: true,
@@ -5899,33 +6016,6 @@ wss.on('connection', function(ws, req) {
             }
 
             // --- DAILY TACTICAL PUZZLES BACKEND ---
-            const TACTICAL_PUZZLES = [
-                {
-                    id: 1,
-                    title: "Grundreihenmatt (Back-Rank Mate)",
-                    description: "Nutze die Schwäche der gegnerischen Grundreihe aus!",
-                    fen: "6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1",
-                    color: "white",
-                    solution: { fr: 7, fc: 3, tr: 0, tc: 3 } // d1d8
-                },
-                {
-                    id: 2,
-                    title: "Ersticktes Matt (Smothered Mate)",
-                    description: "Der gegnerische König ist von eigenen Figuren blockiert. Finde das Matt!",
-                    fen: "6rk/6pp/5N2/8/8/8/8/6K1 w - - 0 1",
-                    color: "white",
-                    solution: { fr: 2, fc: 5, tr: 1, tc: 7 } // f6h7
-                },
-                {
-                    id: 3,
-                    title: "Schäfermatt Finale (Scholar's Mate)",
-                    description: "Nutze die ungeschützte Schwachstelle f7!",
-                    fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
-                    color: "white",
-                    solution: { fr: 5, fc: 5, tr: 1, tc: 5 } // f3f7
-                }
-            ];
-
             if (data.type === 'get_daily_puzzle') {
                 const dayIndex = new Date().getDate() % TACTICAL_PUZZLES.length;
                 const puzzle = TACTICAL_PUZZLES[dayIndex];
@@ -5955,21 +6045,76 @@ wss.on('connection', function(ws, req) {
                 const dayIndex = new Date().getDate() % TACTICAL_PUZZLES.length;
                 const activePuzzle = TACTICAL_PUZZLES[dayIndex];
 
-                // Server-authoritative move validation (supports data.move or data.solution)
-                const submittedMove = (data.move && typeof data.move === 'object') ? data.move : ((data.solution && typeof data.solution === 'object') ? data.solution : null);
-                if (submittedMove) {
-                    const expected = activePuzzle.solution;
-                    if (Number(submittedMove.fr) !== expected.fr || Number(submittedMove.fc) !== expected.fc || Number(submittedMove.tr) !== expected.tr || Number(submittedMove.tc) !== expected.tc) {
-                        return ws.send(JSON.stringify({
-                            type: 'puzzle_wrong',
-                            text: '❌ Falscher Zug! Versuche es noch einmal.',
-                            fen: activePuzzle.fen
-                        }));
+                if (data.puzzleId !== undefined && Number(data.puzzleId) !== activePuzzle.id) {
+                    return ws.send(JSON.stringify({
+                        type: 'puzzle_wrong',
+                        text: '❌ Dieses Rätsel ist nicht mehr aktuell. Bitte lade das Tagesrätsel neu.',
+                        fen: activePuzzle.fen
+                    }));
+                }
+
+                if (!global.puzzleWsAttempts) global.puzzleWsAttempts = new Map();
+                const attemptKey = `${todayStr}:${ws.clientIP || 'local'}`;
+                const nowAttempt = Date.now();
+                const attemptList = (global.puzzleWsAttempts.get(attemptKey) || []).filter(t => nowAttempt - t < 5 * 60 * 1000);
+                const lastAttemptTs = attemptList.length ? attemptList[attemptList.length - 1] : 0;
+                if (nowAttempt - lastAttemptTs < 600 || attemptList.length >= 10) {
+                    return ws.send(JSON.stringify({
+                        type: 'puzzle_wrong',
+                        text: '⏳ Zu viele Versuche in kurzer Zeit. Bitte warte kurz vor dem nächsten Zug.',
+                        fen: activePuzzle.fen
+                    }));
+                }
+
+                // Server-authoritative move & chess.js legality validation (never expose solution in WS stream)
+                const submittedMove = (data.move && typeof data.move === 'object') ? data.move : null;
+                const fr = submittedMove ? Number(submittedMove.fr) : NaN;
+                const fc = submittedMove ? Number(submittedMove.fc) : NaN;
+                const tr = submittedMove ? Number(submittedMove.tr) : NaN;
+                const tc = submittedMove ? Number(submittedMove.tc) : NaN;
+                const coordsValid = Number.isInteger(fr) && Number.isInteger(fc) && Number.isInteger(tr) && Number.isInteger(tc) &&
+                    fr >= 0 && fr <= 7 && fc >= 0 && fc <= 7 && tr >= 0 && tr <= 7 && tc >= 0 && tc <= 7;
+
+                let isLegalChessMove = false;
+                if (coordsValid) {
+                    try {
+                        const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+                        const fromSq = `${files[fc]}${8 - fr}`;
+                        const toSq = `${files[tc]}${8 - tr}`;
+                        const puzzleBoard = new Chess(activePuzzle.fen);
+                        const legalResult = puzzleBoard.move({
+                            from: fromSq,
+                            to: toSq,
+                            promotion: typeof submittedMove.promotion === 'string' ? submittedMove.promotion : 'q'
+                        });
+                        isLegalChessMove = !!legalResult;
+                    } catch (err) {
+                        isLegalChessMove = false;
                     }
-                } else {
+                }
+
+                if (!coordsValid || !isLegalChessMove) {
+                    attemptList.push(nowAttempt);
+                    global.puzzleWsAttempts.set(attemptKey, attemptList);
                     return ws.send(JSON.stringify({
                         type: 'puzzle_wrong',
                         text: '❌ Kein gültiger Rätsel-Zug übermittelt.',
+                        fen: activePuzzle.fen
+                    }));
+                }
+
+                const expected = activePuzzle.solution;
+                if (fr !== expected.fr || fc !== expected.fc || tr !== expected.tr || tc !== expected.tc) {
+                    attemptList.push(nowAttempt);
+                    global.puzzleWsAttempts.set(attemptKey, attemptList);
+                    if (global.puzzleWsAttempts.size > 5000) {
+                        for (const [k, list] of global.puzzleWsAttempts.entries()) {
+                            if (!list.length || nowAttempt - list[list.length - 1] > 5 * 60 * 1000) global.puzzleWsAttempts.delete(k);
+                        }
+                    }
+                    return ws.send(JSON.stringify({
+                        type: 'puzzle_wrong',
+                        text: '❌ Falscher Zug! Versuche es noch einmal.',
                         fen: activePuzzle.fen
                     }));
                 }
